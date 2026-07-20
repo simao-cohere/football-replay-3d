@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Synchronized source video and interactive 3D reconstruction of Lautaro Martínez's goal."
+    />
+    <title>Lautaro Martínez — Synchronized 3D Replay</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./synced.css" />
+  </head>
+  <body class="synced">
+    <main id="app">
+      <section class="video-pane" aria-label="Original broadcast video">
+        <video id="sync-video" muted playsinline preload="auto">
+          <source src="./public/reference.mp4" type="video/mp4" />
+        </video>
+        <div class="pane-label">
+          <span class="live-dot"></span>
+          ORIGINAL BROADCAST
+        </div>
+        <button id="audio-toggle" class="audio-toggle" aria-label="Enable source audio">AUDIO OFF</button>
+      </section>
+
+      <section class="animation-pane" aria-label="3D reconstruction">
+        <canvas id="scene" aria-label="Interactive 3D football replay"></canvas>
+        <div class="pane-label">3D RECONSTRUCTION</div>
+      </section>
+
+      <div class="split-rule" aria-hidden="true">
+        <span>SYNC</span>
+      </div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="eyebrow">SYNCHRONIZED REPLAY</span>
+          <h1>Lautaro Martínez <span>90+4'</span></h1>
+          <p>Source footage and reconstructed motion · frame-linked</p>
+        </div>
+        <div class="score" aria-label="Final score">
+          <div><span class="flag arg"></span><b>ARG</b><strong>2</strong></div>
+          <span class="score-divider">FT</span>
+          <div><strong>1</strong><b>ENG</b><span class="flag eng"></span></div>
+        </div>
+        <button id="info-toggle" class="icon-button" aria-label="Show replay information">i</button>
+      </header>
+
+      <aside id="moment-card" class="moment-card">
+        <span id="phase-number">01</span>
+        <div>
+          <small id="phase-time">00:00</small>
+          <h2 id="phase-title">The delivery</h2>
+          <p id="phase-copy">The winger shapes to cross from Argentina's right.</p>
+        </div>
+      </aside>
+
+      <nav class="camera-controls" aria-label="Camera angle">
+        <span>3D CAMERA</span>
+        <button class="camera-button active" data-camera="broadcast">Broadcast</button>
+        <button class="camera-button" data-camera="goal">Behind goal</button>
+        <button class="camera-button" data-camera="tactical">Tactical</button>
+        <button class="camera-button" data-camera="orbit">Orbit</button>
+      </nav>
+
+      <section id="info-panel" class="info-panel" aria-hidden="true">
+        <button id="info-close" aria-label="Close information">×</button>
+        <span class="eyebrow">SYNCHRONIZED VIEW</span>
+        <h2>Compare footage with its spatial reconstruction.</h2>
+        <p>
+          The shared transport controls drive both panes. Scrubbing seeks the source video and 3D timeline to
+          the same timestamp; pause and playback speed are synchronized as well.
+        </p>
+        <button id="reference-toggle" class="text-button">Open source-only overlay</button>
+      </section>
+
+      <section id="reference-panel" class="reference-panel" aria-hidden="true">
+        <div class="reference-header">
+          <div>
+            <span class="eyebrow">SOURCE</span>
+            <strong>FIFA broadcast clip · 00:10</strong>
+          </div>
+          <button id="reference-close" aria-label="Close source clip">×</button>
+        </div>
+        <video id="reference-video" controls preload="metadata">
+          <source src="./public/reference.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <footer class="timeline-shell">
+        <button id="play-button" class="play-button" aria-label="Pause replay">
+          <span id="play-icon" class="pause-icon"></span>
+        </button>
+        <div class="timeline-main">
+          <div class="timeline-labels">
+            <span id="current-time">00:00.0</span>
+            <span>SHARED TIMELINE · VIDEO + 3D</span>
+            <span>00:10.0</span>
+          </div>
+          <div class="range-wrap">
+            <div id="range-progress" class="range-progress"></div>
+            <input
+              id="timeline"
+              type="range"
+              min="0"
+              max="10"
+              step="0.01"
+              value="0"
+              aria-label="Synchronized replay timeline"
+            />
+            <span class="event-tick delivery" title="Cross"></span>
+            <span class="event-tick header" title="Header"></span>
+            <span class="event-tick goal" title="Goal"></span>
+          </div>
+          <div class="event-labels" aria-hidden="true">
+            <span>DELIVERY</span>
+            <span>CONTACT</span>
+            <span>GOAL</span>
+          </div>
+        </div>
+        <button id="speed-button" class="speed-button" aria-label="Change replay speed">1×</button>
+      </footer>
+
+      <div class="interaction-hint">DRAG THE 3D VIEW · SCROLL TO ZOOM</div>
+    </main>
+    <script type="module" src="./synced.js"></script>
+  </body>
+</html>
